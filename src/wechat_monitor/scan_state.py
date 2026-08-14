@@ -10,7 +10,7 @@ import tempfile
 import time
 
 
-STATE_VERSION = 7
+STATE_VERSION = 6
 # 版本 10：today 任务跨零点后，历史页“昨天”仍表示启动业务日。旧断点
 # 保留但拒绝直接恢复，避免把旧的零点停止语义混入新任务。
 SCAN_POLICY_VERSION = 10
@@ -328,17 +328,6 @@ class ScanStateStore:
             "card_cursor": card_cursor,
             "observed_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         }
-        if account_key.startswith("visual:"):
-            signature = account_key.removeprefix("visual:")
-            evidence = state.visual_row_evidence.setdefault(signature, {})
-            evidence.update(
-                {
-                    "identity_status": "profile_read_failed",
-                    "failure_reason": error,
-                    "display_name": display_name,
-                    "visual_key": signature,
-                }
-            )
         self.save(state)
 
     def complete_account(
@@ -396,4 +385,15 @@ class ScanStateStore:
             "status": "needs_manual_recovery",
             "error": error,
         }
+        if account_key.startswith("visual:"):
+            signature = account_key.removeprefix("visual:")
+            evidence = state.visual_row_evidence.setdefault(signature, {})
+            evidence.update(
+                {
+                    "identity_status": "profile_read_failed",
+                    "failure_reason": error,
+                    "display_name": display_name,
+                    "visual_key": signature,
+                }
+            )
         self.save(state)
