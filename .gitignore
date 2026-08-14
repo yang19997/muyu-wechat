@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+# 本机运行记录可能包含账号、文章链接、截图和诊断日志，绝不提交。
+data/**
+!data/.gitkeep
+
+# 仅保留不含真实连接信息的示例配置。
+config/hermes_handoff.json
+config/target_accounts.json
+
+# 当前工作区的个人协作规则及现场验证资料只保留在私有副本。
+AGENTS.md
+docs/**
+!docs/PUBLIC_SCOPE.md
+
+# 私有云端技能和带有现场账号样本的回归测试不属于公开版本。
+server/skills/wechat-url-reader/
+tests/test_article_screen_reader.py
+tests/test_discovery_runner.py
+tests/test_hermes_handoff.py
+tests/test_scan_state.py
+tests/test_wechat_url_reader_skill.py
+tests/test_windows_adapter.py

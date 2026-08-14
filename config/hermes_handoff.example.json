@@ -1,0 +1,12 @@
+{
+  "ssh_host": "server.example.com",
+  "ssh_port": 22,
+  "ssh_user": "your-user",
+  "ssh_identity_file": "C:/path/to/your/private-key",
+  "remote_webhook_port": 8644,
+  "webhook_name": "your-webhook-name",
+  "remote_secret_path": "/path/on/your/server/to/webhook-secret",
+  "excluded_account_names": ["Example excluded publisher"],
+  "connect_timeout_seconds": 15,
+  "request_timeout_seconds": 30
+}

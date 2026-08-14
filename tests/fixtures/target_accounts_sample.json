@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "target_accounts": [
+    {
+      "canonical_name": "Example Publisher",
+      "display_names": ["Example Publisher", "Example Alias"],
+      "wechat_id": "example-publisher"
+    },
+    {
+      "canonical_name": "Sample Home",
+      "display_names": ["Sample Home"],
+      "wechat_id": "sample-home"
+    }
+  ]
+}
